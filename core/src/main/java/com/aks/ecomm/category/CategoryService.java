@@ -11,5 +11,4 @@ public interface CategoryService {
     Category deleteCategory(long id);
 
     Iterable<Category> getAllCategories();
-
 }

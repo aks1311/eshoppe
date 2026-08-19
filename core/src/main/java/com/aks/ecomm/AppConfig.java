@@ -1,8 +1,5 @@
 package com.aks.ecomm;
 
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-
 import com.aks.ecomm.address.AddressService;
 import com.aks.ecomm.address.AddressServiceImpl;
 import com.aks.ecomm.cart.CartService;
@@ -17,6 +14,8 @@ import com.aks.ecomm.role.RoleService;
 import com.aks.ecomm.role.RoleServiceImpl;
 import com.aks.ecomm.user.UserService;
 import com.aks.ecomm.user.UserServiceImpl;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class AppConfig {

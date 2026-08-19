@@ -1,9 +1,8 @@
 package com.aks.ecomm.user;
 
-import org.springframework.beans.factory.annotation.Autowired;
-
 import com.aks.ecomm.ResourceNotFoundException;
 import com.aks.ecomm.role.Role;
+import org.springframework.beans.factory.annotation.Autowired;
 
 public class UserServiceImpl implements UserService {
 
@@ -18,7 +17,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public User getUserById(long id) {
         return userRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + id));
     }
 
     @Override
@@ -35,7 +34,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public User deleteUser(long id) {
         User user = userRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("No user found with this id " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("No user found with this id " + id));
         userRepository.deleteById(id);
         return user;
     }
@@ -43,7 +42,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public User addRoleToUser(long userId, Role role) {
         User user = userRepository.findById(userId)
-            .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + userId));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + userId));
         user.getRoles().add(role);
         return userRepository.save(user);
     }
@@ -51,7 +50,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public User removeRoleFromUser(long userId, long roleId) {
         User user = userRepository.findById(userId)
-            .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + userId));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + userId));
         user.getRoles().removeIf(role -> role.getId() == roleId);
         return userRepository.save(user);
     }

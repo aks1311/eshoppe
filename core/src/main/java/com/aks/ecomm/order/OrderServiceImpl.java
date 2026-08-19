@@ -1,8 +1,7 @@
 package com.aks.ecomm.order;
 
-import org.springframework.beans.factory.annotation.Autowired;
-
 import com.aks.ecomm.ResourceNotFoundException;
+import org.springframework.beans.factory.annotation.Autowired;
 
 public class OrderServiceImpl implements OrderService {
 
@@ -20,7 +19,7 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public Order getOrderById(long id) {
         return orderRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Order not found with id " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Order not found with id " + id));
     }
 
     @Override
@@ -37,7 +36,7 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public Order deleteOrder(long id) {
         Order order = orderRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("No order found with this id " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("No order found with this id " + id));
         orderRepository.deleteById(id);
         return order;
     }
@@ -45,7 +44,7 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public Order addOrderItem(long orderId, OrderItem orderItem) {
         Order order = orderRepository.findById(orderId)
-            .orElseThrow(() -> new ResourceNotFoundException("Order not found with id " + orderId));
+                .orElseThrow(() -> new ResourceNotFoundException("Order not found with id " + orderId));
         orderItem.setOrder(order);
         order.getOrderItems().add(orderItem);
         return orderRepository.save(order);
@@ -54,7 +53,7 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public Order removeOrderItem(long orderId, long orderItemId) {
         Order order = orderRepository.findById(orderId)
-            .orElseThrow(() -> new ResourceNotFoundException("Order not found with id " + orderId));
+                .orElseThrow(() -> new ResourceNotFoundException("Order not found with id " + orderId));
         orderItemRepository.deleteById(orderItemId);
         order.getOrderItems().removeIf(item -> item.getId() == orderItemId);
         return orderRepository.save(order);

@@ -1,8 +1,7 @@
 package com.aks.ecomm.address;
 
-import org.springframework.beans.factory.annotation.Autowired;
-
 import com.aks.ecomm.ResourceNotFoundException;
+import org.springframework.beans.factory.annotation.Autowired;
 
 public class AddressServiceImpl implements AddressService {
 
@@ -17,7 +16,7 @@ public class AddressServiceImpl implements AddressService {
     @Override
     public Address getAddressById(long id) {
         return addressRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Address not found with id " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Address not found with id " + id));
     }
 
     @Override
@@ -34,7 +33,7 @@ public class AddressServiceImpl implements AddressService {
     @Override
     public Address deleteAddress(long id) {
         Address address = addressRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("No address found with this id " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("No address found with this id " + id));
         addressRepository.deleteById(id);
         return address;
     }

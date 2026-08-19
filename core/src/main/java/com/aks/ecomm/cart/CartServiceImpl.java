@@ -1,8 +1,7 @@
 package com.aks.ecomm.cart;
 
-import org.springframework.beans.factory.annotation.Autowired;
-
 import com.aks.ecomm.ResourceNotFoundException;
+import org.springframework.beans.factory.annotation.Autowired;
 
 public class CartServiceImpl implements CartService {
 
@@ -20,7 +19,7 @@ public class CartServiceImpl implements CartService {
     @Override
     public Cart getCartById(long id) {
         return cartRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Cart not found with id " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Cart not found with id " + id));
     }
 
     @Override
@@ -31,7 +30,7 @@ public class CartServiceImpl implements CartService {
     @Override
     public Cart deleteCart(long id) {
         Cart cart = cartRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("No cart found with this id " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("No cart found with this id " + id));
         cartRepository.deleteById(id);
         return cart;
     }
@@ -39,7 +38,7 @@ public class CartServiceImpl implements CartService {
     @Override
     public Cart addCartItem(long cartId, CartItem cartItem) {
         Cart cart = cartRepository.findById(cartId)
-            .orElseThrow(() -> new ResourceNotFoundException("Cart not found with id " + cartId));
+                .orElseThrow(() -> new ResourceNotFoundException("Cart not found with id " + cartId));
         cartItem.setCart(cart);
         cart.getCartItems().add(cartItem);
         return cartRepository.save(cart);
@@ -48,7 +47,7 @@ public class CartServiceImpl implements CartService {
     @Override
     public Cart removeCartItem(long cartId, long cartItemId) {
         Cart cart = cartRepository.findById(cartId)
-            .orElseThrow(() -> new ResourceNotFoundException("Cart not found with id " + cartId));
+                .orElseThrow(() -> new ResourceNotFoundException("Cart not found with id " + cartId));
         cartItemRepository.deleteById(cartItemId);
         cart.getCartItems().removeIf(item -> item.getId() == cartItemId);
         return cartRepository.save(cart);
@@ -57,11 +56,9 @@ public class CartServiceImpl implements CartService {
     @Override
     public Cart updateCartItemQuantity(long cartId, long cartItemId, int quantity) {
         Cart cart = cartRepository.findById(cartId)
-            .orElseThrow(() -> new ResourceNotFoundException("Cart not found with id " + cartId));
-        CartItem cartItem = cart.getCartItems().stream()
-            .filter(item -> item.getId() == cartItemId)
-            .findFirst()
-            .orElseThrow(() -> new ResourceNotFoundException("Cart item not found with id " + cartItemId));
+                .orElseThrow(() -> new ResourceNotFoundException("Cart not found with id " + cartId));
+        CartItem cartItem = cart.getCartItems().stream().filter(item -> item.getId() == cartItemId).findFirst()
+                .orElseThrow(() -> new ResourceNotFoundException("Cart item not found with id " + cartItemId));
         cartItem.setQuantity(quantity);
         return cartRepository.save(cart);
     }

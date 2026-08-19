@@ -1,8 +1,7 @@
 package com.aks.ecomm.role;
 
-import org.springframework.beans.factory.annotation.Autowired;
-
 import com.aks.ecomm.ResourceNotFoundException;
+import org.springframework.beans.factory.annotation.Autowired;
 
 public class RoleServiceImpl implements RoleService {
 
@@ -17,7 +16,7 @@ public class RoleServiceImpl implements RoleService {
     @Override
     public Role getRoleById(long id) {
         return roleRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Role not found with id " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Role not found with id " + id));
     }
 
     @Override
@@ -34,7 +33,7 @@ public class RoleServiceImpl implements RoleService {
     @Override
     public Role deleteRole(long id) {
         Role role = roleRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("No role found with this id " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("No role found with this id " + id));
         roleRepository.deleteById(id);
         return role;
     }

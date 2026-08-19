@@ -2,7 +2,6 @@ package com.aks.ecomm.cart;
 
 import com.aks.ecomm.product.Product;
 import com.fasterxml.jackson.annotation.JsonBackReference;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

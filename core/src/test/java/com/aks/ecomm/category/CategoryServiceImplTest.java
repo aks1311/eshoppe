@@ -1,19 +1,17 @@
 package com.aks.ecomm.category;
 
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import java.util.List;
-import java.util.Optional;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class CategoryServiceImplTest {
@@ -75,8 +73,7 @@ class CategoryServiceImplTest {
     void shouldThrowExceptionWhenCategoryNotFoundById() {
         when(categoryRepository.findById(99L)).thenReturn(Optional.empty());
 
-        RuntimeException exception = assertThrows(RuntimeException.class,
-                () -> categoryService.getCategoryById(99L));
+        RuntimeException exception = assertThrows(RuntimeException.class, () -> categoryService.getCategoryById(99L));
 
         assertEquals("Category not found with id 99", exception.getMessage());
         verify(categoryRepository, times(1)).findById(99L);
@@ -137,8 +134,7 @@ class CategoryServiceImplTest {
     void shouldThrowExceptionWhenDeletingNonExistentCategory() {
         when(categoryRepository.findById(99L)).thenReturn(Optional.empty());
 
-        RuntimeException exception = assertThrows(RuntimeException.class,
-                () -> categoryService.deleteCategory(99L));
+        RuntimeException exception = assertThrows(RuntimeException.class, () -> categoryService.deleteCategory(99L));
 
         assertEquals("No category found with this id 99", exception.getMessage());
         verify(categoryRepository, times(1)).findById(99L);
