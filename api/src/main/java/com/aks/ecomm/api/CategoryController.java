@@ -1,0 +1,48 @@
+package com.aks.ecomm.api;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.aks.ecomm.category.Category;
+import com.aks.ecomm.category.CategoryService;
+
+import jakarta.validation.Valid;
+
+@RestController
+public class CategoryController {
+    
+    @Autowired
+    private CategoryService categoryService;
+
+    @GetMapping("/api/public/category")
+    public Iterable<Category> getCategories() {
+        return categoryService.getAllCategories();
+    }
+    
+    @GetMapping("/api/public/category/{id}")
+    public Category getCategory(@PathVariable long id) {
+        return categoryService.getCategoryById(id);
+    }
+
+    @PostMapping("/api/admin/category")
+    public Category createCategory(@Valid @RequestBody Category category) {
+        return categoryService.createCategory(category);
+    }
+    
+    @PutMapping("/api/admin/category/{id}")
+    public Category updateCategory(@PathVariable long id, @Valid @RequestBody Category category) {
+        return categoryService.updateCategory(id, category);
+    }
+
+    @DeleteMapping("/api/admin/category/{id}")
+    public Category deleteCategory(@PathVariable long id) {
+        return categoryService.deleteCategory(id);
+    }
+
+}
