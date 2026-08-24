@@ -1,12 +1,14 @@
 package com.aks.ecomm.role;
 
 import com.aks.ecomm.ResourceNotFoundException;
-import org.springframework.beans.factory.annotation.Autowired;
 
 public class RoleServiceImpl implements RoleService {
 
-    @Autowired
-    private RoleRepository roleRepository;
+    private final RoleRepository roleRepository;
+
+    public RoleServiceImpl(RoleRepository roleRepository) {
+        this.roleRepository = roleRepository;
+    }
 
     @Override
     public Iterable<Role> getAllRoles() {

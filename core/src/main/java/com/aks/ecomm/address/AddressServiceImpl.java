@@ -1,12 +1,14 @@
 package com.aks.ecomm.address;
 
 import com.aks.ecomm.ResourceNotFoundException;
-import org.springframework.beans.factory.annotation.Autowired;
 
 public class AddressServiceImpl implements AddressService {
 
-    @Autowired
-    private AddressRepository addressRepository;
+    private final AddressRepository addressRepository;
+
+    public AddressServiceImpl(AddressRepository addressRepository) {
+        this.addressRepository = addressRepository;
+    }
 
     @Override
     public Iterable<Address> getAllAddresses() {

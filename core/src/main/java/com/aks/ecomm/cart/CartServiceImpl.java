@@ -1,15 +1,17 @@
 package com.aks.ecomm.cart;
 
 import com.aks.ecomm.ResourceNotFoundException;
-import org.springframework.beans.factory.annotation.Autowired;
 
 public class CartServiceImpl implements CartService {
 
-    @Autowired
-    private CartRepository cartRepository;
+    private final CartRepository cartRepository;
 
-    @Autowired
-    private CartItemRepository cartItemRepository;
+    private final CartItemRepository cartItemRepository;
+
+    public CartServiceImpl(CartRepository cartRepository, CartItemRepository cartItemRepository) {
+        this.cartRepository = cartRepository;
+        this.cartItemRepository = cartItemRepository;
+    }
 
     @Override
     public Iterable<Cart> getAllCarts() {

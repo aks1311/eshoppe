@@ -2,12 +2,16 @@ package com.aks.ecomm.user;
 
 import com.aks.ecomm.ResourceNotFoundException;
 import com.aks.ecomm.role.Role;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
+@Service
 public class UserServiceImpl implements UserService {
 
-    @Autowired
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
+
+    public UserServiceImpl(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     @Override
     public Iterable<User> getAllUsers() {
