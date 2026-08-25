@@ -9,6 +9,7 @@ import com.aks.ecomm.role.Role;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -116,19 +117,77 @@ class UserServiceImplTest {
         updatedUser.setUsername("updateduser");
         updatedUser.setEmail("updated@example.com");
 
-        User savedUser = new User();
-        savedUser.setId(1L);
-        savedUser.setUsername("updateduser");
-        savedUser.setEmail("updated@example.com");
-
-        when(userRepository.save(any(User.class))).thenReturn(savedUser);
+        when(userRepository.findById(1L)).thenReturn(Optional.of(user));
+        when(userRepository.save(any(User.class))).thenReturn(user);
 
         User result = userService.updateUser(1L, updatedUser);
 
         assertNotNull(result);
-        assertEquals(1L, result.getId());
         assertEquals("updateduser", result.getUsername());
-        verify(userRepository, times(1)).save(updatedUser);
+        assertEquals("updated@example.com", result.getEmail());
+        verify(userRepository, times(1)).findById(1L);
+        verify(userRepository, times(1)).save(user);
+    }
+
+    @Test
+    void shouldUpdateUserWithRoles() {
+        Role role = new Role();
+        role.setId(1L);
+        role.setName("ADMIN");
+
+        User updatedUser = new User();
+        updatedUser.setUsername("updateduser");
+        updatedUser.setEmail("updated@example.com");
+        updatedUser.setRoles(new HashSet<>(Set.of(role)));
+
+        when(userRepository.findById(1L)).thenReturn(Optional.of(user));
+        when(userRepository.save(any(User.class))).thenReturn(user);
+
+        User result = userService.updateUser(1L, updatedUser);
+
+        assertNotNull(result);
+        assertEquals("updateduser", result.getUsername());
+        verify(userRepository, times(1)).findById(1L);
+        verify(userRepository, times(1)).save(user);
+    }
+
+    @Test
+    void shouldThrowExceptionWhenUpdatingNonExistentUser() {
+        User updatedUser = new User();
+        updatedUser.setUsername("updateduser");
+
+        when(userRepository.findById(99L)).thenReturn(Optional.empty());
+
+        ResourceNotFoundException exception = assertThrows(ResourceNotFoundException.class,
+                () -> userService.updateUser(99L, updatedUser));
+
+        assertEquals("User not found with id 99", exception.getMessage());
+        verify(userRepository, times(1)).findById(99L);
+        verify(userRepository, never()).save(any());
+    }
+
+    @Test
+    void shouldUpdateUserPreservingExistingRolesWhenNewRolesNull() {
+        Role role = new Role();
+        role.setId(1L);
+        role.setName("ADMIN");
+        user.getRoles().add(role);
+
+        User updatedUser = new User();
+        updatedUser.setUsername("updateduser");
+        updatedUser.setEmail("updated@example.com");
+        updatedUser.setRoles(null);
+
+        when(userRepository.findById(1L)).thenReturn(Optional.of(user));
+        when(userRepository.save(any(User.class))).thenReturn(user);
+
+        User result = userService.updateUser(1L, updatedUser);
+
+        assertNotNull(result);
+        assertEquals("updateduser", result.getUsername());
+        assertTrue(result.getRoles().stream().anyMatch(r -> r.getId() == 1L));
+        verify(userRepository, times(1)).findById(1L);
+        verify(userRepository, times(1)).save(user);
     }
 
     @Test

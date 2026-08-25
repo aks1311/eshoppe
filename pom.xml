@@ -123,6 +123,7 @@
                         <configuration>
                             <excludes>
                                 <exclude>com/aks/ecomm/AppConfig.class</exclude>
+                                <exclude>com/aks/ecomm/security/SecurityConfig.class</exclude>
                                 <exclude>com/aks/ecomm/ErrorResponse.class</exclude>
                                 <exclude>com/aks/ecomm/ResourceNotFoundException.class</exclude>
                                 <exclude>com/aks/ecomm/ResourceValidationException.class</exclude>
@@ -147,6 +148,7 @@
                         <configuration>
                             <excludes>
                                 <exclude>com/aks/ecomm/AppConfig.class</exclude>
+                                <exclude>com/aks/ecomm/security/SecurityConfig.class</exclude>
                                 <exclude>com/aks/ecomm/ErrorResponse.class</exclude>
                                 <exclude>com/aks/ecomm/ResourceNotFoundException.class</exclude>
                                 <exclude>com/aks/ecomm/ResourceValidationException.class</exclude>
@@ -171,6 +173,7 @@
                         <configuration>
                             <excludes>
                                 <exclude>com/aks/ecomm/AppConfig.class</exclude>
+                                <exclude>com/aks/ecomm/security/SecurityConfig.class</exclude>
                                 <exclude>com/aks/ecomm/ErrorResponse.class</exclude>
                                 <exclude>com/aks/ecomm/ResourceNotFoundException.class</exclude>
                                 <exclude>com/aks/ecomm/ResourceValidationException.class</exclude>

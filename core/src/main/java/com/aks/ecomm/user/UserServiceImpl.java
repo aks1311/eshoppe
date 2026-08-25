@@ -31,8 +31,15 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User updateUser(long id, User user) {
-        user.setId(id);
-        return userRepository.save(user);
+        User existing = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id " + id));
+        existing.setUsername(user.getUsername());
+        existing.setEmail(user.getEmail());
+        existing.setPassword(user.getPassword());
+        if (user.getRoles() != null && !user.getRoles().isEmpty()) {
+            existing.setRoles(user.getRoles());
+        }
+        return userRepository.save(existing);
     }
 
     @Override
