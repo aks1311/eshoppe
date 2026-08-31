@@ -14,34 +14,34 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class ProductController {
 
-    private final ProductService productService;
+  private final ProductService productService;
 
-    public ProductController(ProductService productService) {
-        this.productService = productService;
-    }
+  public ProductController(ProductService productService) {
+    this.productService = productService;
+  }
 
-    @GetMapping("/api/public/product")
-    public Iterable<Product> getProducts() {
-        return productService.getAllProducts();
-    }
+  @GetMapping("/api/public/product")
+  public Iterable<Product> getProducts() {
+    return productService.getAllProducts();
+  }
 
-    @GetMapping("/api/public/product/{id}")
-    public Product getProduct(@PathVariable long id) {
-        return productService.getProductById(id);
-    }
+  @GetMapping("/api/public/product/{id}")
+  public Product getProduct(@PathVariable long id) {
+    return productService.getProductById(id);
+  }
 
-    @PostMapping("/api/admin/product")
-    public Product createProduct(@Valid @RequestBody Product product) {
-        return productService.createProduct(product);
-    }
+  @PostMapping("/api/admin/product")
+  public Product createProduct(@Valid @RequestBody Product product) {
+    return productService.createProduct(product);
+  }
 
-    @PutMapping("/api/admin/product/{id}")
-    public Product updateProduct(@PathVariable long id, @Valid @RequestBody Product product) {
-        return productService.updateProduct(id, product);
-    }
+  @PutMapping("/api/admin/product/{id}")
+  public Product updateProduct(@PathVariable long id, @Valid @RequestBody Product product) {
+    return productService.updateProduct(id, product);
+  }
 
-    @DeleteMapping("/api/admin/product/{id}")
-    public Product deleteProduct(@PathVariable long id) {
-        return productService.deleteProduct(id);
-    }
+  @DeleteMapping("/api/admin/product/{id}")
+  public Product deleteProduct(@PathVariable long id) {
+    return productService.deleteProduct(id);
+  }
 }

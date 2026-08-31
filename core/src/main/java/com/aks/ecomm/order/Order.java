@@ -22,22 +22,20 @@ import lombok.ToString.Exclude;
 @Entity
 @Table(name = "orders")
 public class Order {
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.AUTO)
+  private long id;
 
-    @ManyToOne
-    @Exclude
-    private User user;
+  @ManyToOne @Exclude private User user;
 
-    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
-    @JsonManagedReference
-    private List<OrderItem> orderItems = new ArrayList<>();
+  @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
+  @JsonManagedReference
+  private List<OrderItem> orderItems = new ArrayList<>();
 
-    @Column(nullable = false)
-    private LocalDateTime orderDate;
+  @Column(nullable = false)
+  private LocalDateTime orderDate;
 
-    @NotBlank(message = "Order status is required")
-    @Column(nullable = false)
-    private String status;
+  @NotBlank(message = "Order status is required")
+  @Column(nullable = false)
+  private String status;
 }

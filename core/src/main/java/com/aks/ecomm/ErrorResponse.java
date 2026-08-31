@@ -8,8 +8,8 @@ import lombok.Getter;
 @Getter
 @AllArgsConstructor
 public class ErrorResponse {
-    private final LocalDateTime timestamp;
-    private final int status;
-    private final String message;
-    private final List<String> details;
+  private final LocalDateTime timestamp;
+  private final int status;
+  private final String message;
+  private final List<String> details;
 }

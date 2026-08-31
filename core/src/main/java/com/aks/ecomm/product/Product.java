@@ -14,20 +14,19 @@ import lombok.Data;
 @Data
 @Entity
 public class Product {
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.AUTO)
+  private long id;
 
-    @NotBlank(message = "Product name is required")
-    @Column(nullable = false)
-    private String name;
+  @NotBlank(message = "Product name is required")
+  @Column(nullable = false)
+  private String name;
 
-    private String description;
+  private String description;
 
-    @Positive(message = "Price must be positive")
-    @Column(nullable = false)
-    private double price;
+  @Positive(message = "Price must be positive")
+  @Column(nullable = false)
+  private double price;
 
-    @ManyToOne
-    private Category category;
+  @ManyToOne private Category category;
 }

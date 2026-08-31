@@ -14,34 +14,34 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class RoleController {
 
-    private final RoleService roleService;
+  private final RoleService roleService;
 
-    public RoleController(RoleService roleService) {
-        this.roleService = roleService;
-    }
+  public RoleController(RoleService roleService) {
+    this.roleService = roleService;
+  }
 
-    @GetMapping("/api/admin/role")
-    public Iterable<Role> getRoles() {
-        return roleService.getAllRoles();
-    }
+  @GetMapping("/api/admin/role")
+  public Iterable<Role> getRoles() {
+    return roleService.getAllRoles();
+  }
 
-    @GetMapping("/api/admin/role/{id}")
-    public Role getRole(@PathVariable long id) {
-        return roleService.getRoleById(id);
-    }
+  @GetMapping("/api/admin/role/{id}")
+  public Role getRole(@PathVariable long id) {
+    return roleService.getRoleById(id);
+  }
 
-    @PostMapping("/api/admin/role")
-    public Role createRole(@Valid @RequestBody Role role) {
-        return roleService.createRole(role);
-    }
+  @PostMapping("/api/admin/role")
+  public Role createRole(@Valid @RequestBody Role role) {
+    return roleService.createRole(role);
+  }
 
-    @PutMapping("/api/admin/role/{id}")
-    public Role updateRole(@PathVariable long id, @Valid @RequestBody Role role) {
-        return roleService.updateRole(id, role);
-    }
+  @PutMapping("/api/admin/role/{id}")
+  public Role updateRole(@PathVariable long id, @Valid @RequestBody Role role) {
+    return roleService.updateRole(id, role);
+  }
 
-    @DeleteMapping("/api/admin/role/{id}")
-    public Role deleteRole(@PathVariable long id) {
-        return roleService.deleteRole(id);
-    }
+  @DeleteMapping("/api/admin/role/{id}")
+  public Role deleteRole(@PathVariable long id) {
+    return roleService.deleteRole(id);
+  }
 }

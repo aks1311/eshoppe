@@ -16,45 +16,45 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class CartController {
 
-    private final CartService cartService;
+  private final CartService cartService;
 
-    public CartController(CartService cartService) {
-        this.cartService = cartService;
-    }
+  public CartController(CartService cartService) {
+    this.cartService = cartService;
+  }
 
-    @GetMapping("/api/public/cart")
-    public Iterable<Cart> getCarts() {
-        return cartService.getAllCarts();
-    }
+  @GetMapping("/api/public/cart")
+  public Iterable<Cart> getCarts() {
+    return cartService.getAllCarts();
+  }
 
-    @GetMapping("/api/public/cart/{id}")
-    public Cart getCart(@PathVariable long id) {
-        return cartService.getCartById(id);
-    }
+  @GetMapping("/api/public/cart/{id}")
+  public Cart getCart(@PathVariable long id) {
+    return cartService.getCartById(id);
+  }
 
-    @PostMapping("/api/admin/cart")
-    public Cart createCart(@RequestBody Cart cart) {
-        return cartService.createCart(cart);
-    }
+  @PostMapping("/api/admin/cart")
+  public Cart createCart(@RequestBody Cart cart) {
+    return cartService.createCart(cart);
+  }
 
-    @DeleteMapping("/api/admin/cart/{id}")
-    public Cart deleteCart(@PathVariable long id) {
-        return cartService.deleteCart(id);
-    }
+  @DeleteMapping("/api/admin/cart/{id}")
+  public Cart deleteCart(@PathVariable long id) {
+    return cartService.deleteCart(id);
+  }
 
-    @PostMapping("/api/admin/cart/{cartId}/items")
-    public Cart addCartItem(@PathVariable long cartId, @Valid @RequestBody CartItem cartItem) {
-        return cartService.addCartItem(cartId, cartItem);
-    }
+  @PostMapping("/api/admin/cart/{cartId}/items")
+  public Cart addCartItem(@PathVariable long cartId, @Valid @RequestBody CartItem cartItem) {
+    return cartService.addCartItem(cartId, cartItem);
+  }
 
-    @DeleteMapping("/api/admin/cart/{cartId}/items/{cartItemId}")
-    public Cart removeCartItem(@PathVariable long cartId, @PathVariable long cartItemId) {
-        return cartService.removeCartItem(cartId, cartItemId);
-    }
+  @DeleteMapping("/api/admin/cart/{cartId}/items/{cartItemId}")
+  public Cart removeCartItem(@PathVariable long cartId, @PathVariable long cartItemId) {
+    return cartService.removeCartItem(cartId, cartItemId);
+  }
 
-    @PutMapping("/api/admin/cart/{cartId}/items/{cartItemId}")
-    public Cart updateCartItemQuantity(@PathVariable long cartId, @PathVariable long cartItemId,
-            @RequestParam int quantity) {
-        return cartService.updateCartItemQuantity(cartId, cartItemId, quantity);
-    }
+  @PutMapping("/api/admin/cart/{cartId}/items/{cartItemId}")
+  public Cart updateCartItemQuantity(
+      @PathVariable long cartId, @PathVariable long cartItemId, @RequestParam int quantity) {
+    return cartService.updateCartItemQuantity(cartId, cartItemId, quantity);
+  }
 }

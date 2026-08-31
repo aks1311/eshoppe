@@ -17,16 +17,16 @@ import lombok.ToString.Exclude;
 @Data
 @Entity
 public class Category {
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.AUTO)
+  private long id;
 
-    @NotBlank(message = "Category name is required")
-    @Column(nullable = false)
-    private String name;
+  @NotBlank(message = "Category name is required")
+  @Column(nullable = false)
+  private String name;
 
-    @OneToMany(mappedBy = "category")
-    @Exclude
-    @JsonManagedReference
-    private List<Product> products = new ArrayList<>();
+  @OneToMany(mappedBy = "category")
+  @Exclude
+  @JsonManagedReference
+  private List<Product> products = new ArrayList<>();
 }

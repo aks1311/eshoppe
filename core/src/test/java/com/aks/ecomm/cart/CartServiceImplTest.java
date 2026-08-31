@@ -19,238 +19,237 @@ import org.mockito.junit.jupiter.MockitoExtension;
 @ExtendWith(MockitoExtension.class)
 class CartServiceImplTest {
 
-    @Mock
-    private CartRepository cartRepository;
+  @Mock private CartRepository cartRepository;
 
-    @Mock
-    private CartItemRepository cartItemRepository;
+  @Mock private CartItemRepository cartItemRepository;
 
-    @InjectMocks
-    private CartServiceImpl cartService;
+  @InjectMocks private CartServiceImpl cartService;
 
-    private Cart cart;
+  private Cart cart;
 
-    @BeforeEach
-    void setUp() {
-        cart = new Cart();
-        cart.setId(1L);
-        cart.setCartItems(new ArrayList<>());
-    }
+  @BeforeEach
+  void setUp() {
+    cart = new Cart();
+    cart.setId(1L);
+    cart.setCartItems(new ArrayList<>());
+  }
 
-    @Test
-    void shouldGetAllCarts() {
-        Cart cart2 = new Cart();
-        cart2.setId(2L);
+  @Test
+  void shouldGetAllCarts() {
+    Cart cart2 = new Cart();
+    cart2.setId(2L);
 
-        when(cartRepository.findAll()).thenReturn(List.of(cart, cart2));
+    when(cartRepository.findAll()).thenReturn(List.of(cart, cart2));
 
-        Iterable<Cart> result = cartService.getAllCarts();
+    Iterable<Cart> result = cartService.getAllCarts();
 
-        assertNotNull(result);
-        assertEquals(2, ((List<?>) result).size());
-        verify(cartRepository, times(1)).findAll();
-    }
+    assertNotNull(result);
+    assertEquals(2, ((List<?>) result).size());
+    verify(cartRepository, times(1)).findAll();
+  }
 
-    @Test
-    void shouldReturnEmptyListWhenNoCartsExist() {
-        when(cartRepository.findAll()).thenReturn(List.of());
+  @Test
+  void shouldReturnEmptyListWhenNoCartsExist() {
+    when(cartRepository.findAll()).thenReturn(List.of());
 
-        Iterable<Cart> result = cartService.getAllCarts();
+    Iterable<Cart> result = cartService.getAllCarts();
 
-        assertNotNull(result);
-        assertTrue(((List<?>) result).isEmpty());
-        verify(cartRepository, times(1)).findAll();
-    }
+    assertNotNull(result);
+    assertTrue(((List<?>) result).isEmpty());
+    verify(cartRepository, times(1)).findAll();
+  }
 
-    @Test
-    void shouldGetCartById() {
-        when(cartRepository.findById(1L)).thenReturn(Optional.of(cart));
+  @Test
+  void shouldGetCartById() {
+    when(cartRepository.findById(1L)).thenReturn(Optional.of(cart));
 
-        Cart result = cartService.getCartById(1L);
+    Cart result = cartService.getCartById(1L);
 
-        assertNotNull(result);
-        assertEquals(1L, result.getId());
-        verify(cartRepository, times(1)).findById(1L);
-    }
+    assertNotNull(result);
+    assertEquals(1L, result.getId());
+    verify(cartRepository, times(1)).findById(1L);
+  }
 
-    @Test
-    void shouldThrowExceptionWhenCartNotFoundById() {
-        when(cartRepository.findById(99L)).thenReturn(Optional.empty());
+  @Test
+  void shouldThrowExceptionWhenCartNotFoundById() {
+    when(cartRepository.findById(99L)).thenReturn(Optional.empty());
 
-        ResourceNotFoundException exception = assertThrows(ResourceNotFoundException.class,
-                () -> cartService.getCartById(99L));
+    ResourceNotFoundException exception =
+        assertThrows(ResourceNotFoundException.class, () -> cartService.getCartById(99L));
 
-        assertEquals("Cart not found with id 99", exception.getMessage());
-        verify(cartRepository, times(1)).findById(99L);
-    }
+    assertEquals("Cart not found with id 99", exception.getMessage());
+    verify(cartRepository, times(1)).findById(99L);
+  }
 
-    @Test
-    void shouldCreateCart() {
-        Cart newCart = new Cart();
+  @Test
+  void shouldCreateCart() {
+    Cart newCart = new Cart();
 
-        Cart savedCart = new Cart();
-        savedCart.setId(3L);
+    Cart savedCart = new Cart();
+    savedCart.setId(3L);
 
-        when(cartRepository.save(any(Cart.class))).thenReturn(savedCart);
+    when(cartRepository.save(any(Cart.class))).thenReturn(savedCart);
 
-        Cart result = cartService.createCart(newCart);
+    Cart result = cartService.createCart(newCart);
 
-        assertNotNull(result);
-        assertEquals(3L, result.getId());
-        verify(cartRepository, times(1)).save(newCart);
-    }
+    assertNotNull(result);
+    assertEquals(3L, result.getId());
+    verify(cartRepository, times(1)).save(newCart);
+  }
 
-    @Test
-    void shouldDeleteCart() {
-        when(cartRepository.findById(1L)).thenReturn(Optional.of(cart));
+  @Test
+  void shouldDeleteCart() {
+    when(cartRepository.findById(1L)).thenReturn(Optional.of(cart));
 
-        Cart result = cartService.deleteCart(1L);
+    Cart result = cartService.deleteCart(1L);
 
-        assertNotNull(result);
-        assertEquals(1L, result.getId());
-        verify(cartRepository, times(1)).findById(1L);
-        verify(cartRepository, times(1)).deleteById(1L);
-    }
+    assertNotNull(result);
+    assertEquals(1L, result.getId());
+    verify(cartRepository, times(1)).findById(1L);
+    verify(cartRepository, times(1)).deleteById(1L);
+  }
 
-    @Test
-    void shouldThrowExceptionWhenDeletingNonExistentCart() {
-        when(cartRepository.findById(99L)).thenReturn(Optional.empty());
+  @Test
+  void shouldThrowExceptionWhenDeletingNonExistentCart() {
+    when(cartRepository.findById(99L)).thenReturn(Optional.empty());
 
-        ResourceNotFoundException exception = assertThrows(ResourceNotFoundException.class,
-                () -> cartService.deleteCart(99L));
+    ResourceNotFoundException exception =
+        assertThrows(ResourceNotFoundException.class, () -> cartService.deleteCart(99L));
 
-        assertEquals("No cart found with this id 99", exception.getMessage());
-        verify(cartRepository, times(1)).findById(99L);
-        verify(cartRepository, never()).deleteById(anyLong());
-    }
+    assertEquals("No cart found with this id 99", exception.getMessage());
+    verify(cartRepository, times(1)).findById(99L);
+    verify(cartRepository, never()).deleteById(anyLong());
+  }
 
-    @Test
-    void shouldAddCartItem() {
-        Product product = new Product();
-        product.setId(1L);
-        product.setName("Laptop");
+  @Test
+  void shouldAddCartItem() {
+    Product product = new Product();
+    product.setId(1L);
+    product.setName("Laptop");
 
-        CartItem cartItem = new CartItem();
-        cartItem.setProduct(product);
-        cartItem.setQuantity(2);
+    CartItem cartItem = new CartItem();
+    cartItem.setProduct(product);
+    cartItem.setQuantity(2);
 
-        when(cartRepository.findById(1L)).thenReturn(Optional.of(cart));
-        when(cartRepository.save(any(Cart.class))).thenReturn(cart);
+    when(cartRepository.findById(1L)).thenReturn(Optional.of(cart));
+    when(cartRepository.save(any(Cart.class))).thenReturn(cart);
 
-        Cart result = cartService.addCartItem(1L, cartItem);
+    Cart result = cartService.addCartItem(1L, cartItem);
 
-        assertNotNull(result);
-        assertTrue(result.getCartItems().contains(cartItem));
-        assertEquals(cart, cartItem.getCart());
-        verify(cartRepository, times(1)).findById(1L);
-        verify(cartRepository, times(1)).save(cart);
-    }
+    assertNotNull(result);
+    assertTrue(result.getCartItems().contains(cartItem));
+    assertEquals(cart, cartItem.getCart());
+    verify(cartRepository, times(1)).findById(1L);
+    verify(cartRepository, times(1)).save(cart);
+  }
 
-    @Test
-    void shouldThrowExceptionWhenAddingItemToNonExistentCart() {
-        CartItem cartItem = new CartItem();
+  @Test
+  void shouldThrowExceptionWhenAddingItemToNonExistentCart() {
+    CartItem cartItem = new CartItem();
 
-        when(cartRepository.findById(99L)).thenReturn(Optional.empty());
+    when(cartRepository.findById(99L)).thenReturn(Optional.empty());
 
-        ResourceNotFoundException exception = assertThrows(ResourceNotFoundException.class,
-                () -> cartService.addCartItem(99L, cartItem));
+    ResourceNotFoundException exception =
+        assertThrows(ResourceNotFoundException.class, () -> cartService.addCartItem(99L, cartItem));
 
-        assertEquals("Cart not found with id 99", exception.getMessage());
-        verify(cartRepository, times(1)).findById(99L);
-        verify(cartRepository, never()).save(any());
-    }
+    assertEquals("Cart not found with id 99", exception.getMessage());
+    verify(cartRepository, times(1)).findById(99L);
+    verify(cartRepository, never()).save(any());
+  }
 
-    @Test
-    void shouldRemoveCartItem() {
-        CartItem cartItem = new CartItem();
-        cartItem.setId(10L);
-        cart.getCartItems().add(cartItem);
+  @Test
+  void shouldRemoveCartItem() {
+    CartItem cartItem = new CartItem();
+    cartItem.setId(10L);
+    cart.getCartItems().add(cartItem);
 
-        when(cartRepository.findById(1L)).thenReturn(Optional.of(cart));
-        when(cartRepository.save(any(Cart.class))).thenReturn(cart);
+    when(cartRepository.findById(1L)).thenReturn(Optional.of(cart));
+    when(cartRepository.save(any(Cart.class))).thenReturn(cart);
 
-        Cart result = cartService.removeCartItem(1L, 10L);
+    Cart result = cartService.removeCartItem(1L, 10L);
 
-        assertNotNull(result);
-        assertFalse(result.getCartItems().stream().anyMatch(item -> item.getId() == 10L));
-        verify(cartRepository, times(1)).findById(1L);
-        verify(cartItemRepository, times(1)).deleteById(10L);
-        verify(cartRepository, times(1)).save(cart);
-    }
+    assertNotNull(result);
+    assertFalse(result.getCartItems().stream().anyMatch(item -> item.getId() == 10L));
+    verify(cartRepository, times(1)).findById(1L);
+    verify(cartItemRepository, times(1)).deleteById(10L);
+    verify(cartRepository, times(1)).save(cart);
+  }
 
-    @Test
-    void shouldReturnCartWhenRemovingNonExistentCartItem() {
-        CartItem cartItem = new CartItem();
-        cartItem.setId(10L);
-        cart.getCartItems().add(cartItem);
+  @Test
+  void shouldReturnCartWhenRemovingNonExistentCartItem() {
+    CartItem cartItem = new CartItem();
+    cartItem.setId(10L);
+    cart.getCartItems().add(cartItem);
 
-        when(cartRepository.findById(1L)).thenReturn(Optional.of(cart));
-        when(cartRepository.save(any(Cart.class))).thenReturn(cart);
+    when(cartRepository.findById(1L)).thenReturn(Optional.of(cart));
+    when(cartRepository.save(any(Cart.class))).thenReturn(cart);
 
-        Cart result = cartService.removeCartItem(1L, 99L);
+    Cart result = cartService.removeCartItem(1L, 99L);
 
-        assertNotNull(result);
-        assertEquals(1, result.getCartItems().size());
-        verify(cartRepository, times(1)).findById(1L);
-        verify(cartItemRepository, times(1)).deleteById(99L);
-        verify(cartRepository, times(1)).save(cart);
-    }
+    assertNotNull(result);
+    assertEquals(1, result.getCartItems().size());
+    verify(cartRepository, times(1)).findById(1L);
+    verify(cartItemRepository, times(1)).deleteById(99L);
+    verify(cartRepository, times(1)).save(cart);
+  }
 
-    @Test
-    void shouldThrowExceptionWhenRemovingItemFromNonExistentCart() {
-        when(cartRepository.findById(99L)).thenReturn(Optional.empty());
+  @Test
+  void shouldThrowExceptionWhenRemovingItemFromNonExistentCart() {
+    when(cartRepository.findById(99L)).thenReturn(Optional.empty());
 
-        ResourceNotFoundException exception = assertThrows(ResourceNotFoundException.class,
-                () -> cartService.removeCartItem(99L, 10L));
+    ResourceNotFoundException exception =
+        assertThrows(ResourceNotFoundException.class, () -> cartService.removeCartItem(99L, 10L));
 
-        assertEquals("Cart not found with id 99", exception.getMessage());
-        verify(cartRepository, times(1)).findById(99L);
-        verify(cartItemRepository, never()).deleteById(anyLong());
-    }
+    assertEquals("Cart not found with id 99", exception.getMessage());
+    verify(cartRepository, times(1)).findById(99L);
+    verify(cartItemRepository, never()).deleteById(anyLong());
+  }
 
-    @Test
-    void shouldUpdateCartItemQuantity() {
-        CartItem cartItem = new CartItem();
-        cartItem.setId(10L);
-        cartItem.setQuantity(1);
-        cart.getCartItems().add(cartItem);
+  @Test
+  void shouldUpdateCartItemQuantity() {
+    CartItem cartItem = new CartItem();
+    cartItem.setId(10L);
+    cartItem.setQuantity(1);
+    cart.getCartItems().add(cartItem);
 
-        when(cartRepository.findById(1L)).thenReturn(Optional.of(cart));
-        when(cartRepository.save(any(Cart.class))).thenReturn(cart);
+    when(cartRepository.findById(1L)).thenReturn(Optional.of(cart));
+    when(cartRepository.save(any(Cart.class))).thenReturn(cart);
 
-        Cart result = cartService.updateCartItemQuantity(1L, 10L, 5);
+    Cart result = cartService.updateCartItemQuantity(1L, 10L, 5);
 
-        assertNotNull(result);
-        assertEquals(5, cartItem.getQuantity());
-        verify(cartRepository, times(1)).findById(1L);
-        verify(cartRepository, times(1)).save(cart);
-    }
+    assertNotNull(result);
+    assertEquals(5, cartItem.getQuantity());
+    verify(cartRepository, times(1)).findById(1L);
+    verify(cartRepository, times(1)).save(cart);
+  }
 
-    @Test
-    void shouldThrowExceptionWhenUpdatingQuantityForNonExistentCart() {
-        when(cartRepository.findById(99L)).thenReturn(Optional.empty());
+  @Test
+  void shouldThrowExceptionWhenUpdatingQuantityForNonExistentCart() {
+    when(cartRepository.findById(99L)).thenReturn(Optional.empty());
 
-        ResourceNotFoundException exception = assertThrows(ResourceNotFoundException.class,
-                () -> cartService.updateCartItemQuantity(99L, 10L, 5));
+    ResourceNotFoundException exception =
+        assertThrows(
+            ResourceNotFoundException.class, () -> cartService.updateCartItemQuantity(99L, 10L, 5));
 
-        assertEquals("Cart not found with id 99", exception.getMessage());
-        verify(cartRepository, times(1)).findById(99L);
-        verify(cartRepository, never()).save(any());
-    }
+    assertEquals("Cart not found with id 99", exception.getMessage());
+    verify(cartRepository, times(1)).findById(99L);
+    verify(cartRepository, never()).save(any());
+  }
 
-    @Test
-    void shouldThrowExceptionWhenUpdatingQuantityForNonExistentCartItem() {
-        CartItem cartItem = new CartItem();
-        cartItem.setId(10L);
-        cart.getCartItems().add(cartItem);
+  @Test
+  void shouldThrowExceptionWhenUpdatingQuantityForNonExistentCartItem() {
+    CartItem cartItem = new CartItem();
+    cartItem.setId(10L);
+    cart.getCartItems().add(cartItem);
 
-        when(cartRepository.findById(1L)).thenReturn(Optional.of(cart));
+    when(cartRepository.findById(1L)).thenReturn(Optional.of(cart));
 
-        ResourceNotFoundException exception = assertThrows(ResourceNotFoundException.class,
-                () -> cartService.updateCartItemQuantity(1L, 99L, 5));
+    ResourceNotFoundException exception =
+        assertThrows(
+            ResourceNotFoundException.class, () -> cartService.updateCartItemQuantity(1L, 99L, 5));
 
-        assertEquals("Cart item not found with id 99", exception.getMessage());
-        verify(cartRepository, times(1)).findById(1L);
-        verify(cartRepository, never()).save(any());
-    }
+    assertEquals("Cart item not found with id 99", exception.getMessage());
+    verify(cartRepository, times(1)).findById(1L);
+    verify(cartRepository, never()).save(any());
+  }
 }

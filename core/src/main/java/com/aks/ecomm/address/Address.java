@@ -14,27 +14,25 @@ import lombok.Data;
 @Data
 @Entity
 public class Address {
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.AUTO)
+  private long id;
 
-    @NotBlank(message = "Street is required")
-    @Column(nullable = false)
-    private String street;
+  @NotBlank(message = "Street is required")
+  @Column(nullable = false)
+  private String street;
 
-    @NotBlank(message = "City is required")
-    @Column(nullable = false)
-    private String city;
+  @NotBlank(message = "City is required")
+  @Column(nullable = false)
+  private String city;
 
-    @NotBlank(message = "State is required")
-    @Column(nullable = false)
-    private String state;
+  @NotBlank(message = "State is required")
+  @Column(nullable = false)
+  private String state;
 
-    @NotBlank(message = "Zip code is required")
-    @Column(nullable = false)
-    private String zipCode;
+  @NotBlank(message = "Zip code is required")
+  @Column(nullable = false)
+  private String zipCode;
 
-    @ManyToOne
-    @JsonIgnore
-    private User user;
+  @ManyToOne @JsonIgnore private User user;
 }

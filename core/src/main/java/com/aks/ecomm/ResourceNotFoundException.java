@@ -6,5 +6,5 @@ import lombok.Getter;
 @AllArgsConstructor
 @Getter
 public class ResourceNotFoundException extends RuntimeException {
-    private final String message;
+  private final String message;
 }

@@ -14,34 +14,34 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class AddressController {
 
-    private final AddressService addressService;
+  private final AddressService addressService;
 
-    public AddressController(AddressService addressService) {
-        this.addressService = addressService;
-    }
+  public AddressController(AddressService addressService) {
+    this.addressService = addressService;
+  }
 
-    @GetMapping("/api/public/address")
-    public Iterable<Address> getAddresses() {
-        return addressService.getAllAddresses();
-    }
+  @GetMapping("/api/public/address")
+  public Iterable<Address> getAddresses() {
+    return addressService.getAllAddresses();
+  }
 
-    @GetMapping("/api/public/address/{id}")
-    public Address getAddress(@PathVariable long id) {
-        return addressService.getAddressById(id);
-    }
+  @GetMapping("/api/public/address/{id}")
+  public Address getAddress(@PathVariable long id) {
+    return addressService.getAddressById(id);
+  }
 
-    @PostMapping("/api/admin/address")
-    public Address createAddress(@Valid @RequestBody Address address) {
-        return addressService.createAddress(address);
-    }
+  @PostMapping("/api/admin/address")
+  public Address createAddress(@Valid @RequestBody Address address) {
+    return addressService.createAddress(address);
+  }
 
-    @PutMapping("/api/admin/address/{id}")
-    public Address updateAddress(@PathVariable long id, @Valid @RequestBody Address address) {
-        return addressService.updateAddress(id, address);
-    }
+  @PutMapping("/api/admin/address/{id}")
+  public Address updateAddress(@PathVariable long id, @Valid @RequestBody Address address) {
+    return addressService.updateAddress(id, address);
+  }
 
-    @DeleteMapping("/api/admin/address/{id}")
-    public Address deleteAddress(@PathVariable long id) {
-        return addressService.deleteAddress(id);
-    }
+  @DeleteMapping("/api/admin/address/{id}")
+  public Address deleteAddress(@PathVariable long id) {
+    return addressService.deleteAddress(id);
+  }
 }

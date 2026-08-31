@@ -14,18 +14,15 @@ import lombok.Data;
 @Data
 @Entity
 public class CartItem {
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.AUTO)
+  private long id;
 
-    @ManyToOne
-    @JsonBackReference
-    private Cart cart;
+  @ManyToOne @JsonBackReference private Cart cart;
 
-    @ManyToOne
-    private Product product;
+  @ManyToOne private Product product;
 
-    @Positive(message = "Quantity must be positive")
-    @Column(nullable = false)
-    private int quantity;
+  @Positive(message = "Quantity must be positive")
+  @Column(nullable = false)
+  private int quantity;
 }

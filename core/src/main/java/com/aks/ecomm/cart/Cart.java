@@ -17,15 +17,13 @@ import lombok.ToString.Exclude;
 @Data
 @Entity
 public class Cart {
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.AUTO)
+  private long id;
 
-    @OneToOne
-    @Exclude
-    private User user;
+  @OneToOne @Exclude private User user;
 
-    @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL)
-    @JsonManagedReference
-    private List<CartItem> cartItems = new ArrayList<>();
+  @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL)
+  @JsonManagedReference
+  private List<CartItem> cartItems = new ArrayList<>();
 }

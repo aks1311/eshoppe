@@ -17,16 +17,16 @@ import lombok.ToString.Exclude;
 @Data
 @Entity
 public class Role {
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.AUTO)
+  private long id;
 
-    @NotBlank(message = "Role name is required")
-    @Column(nullable = false, unique = true)
-    private String name;
+  @NotBlank(message = "Role name is required")
+  @Column(nullable = false, unique = true)
+  private String name;
 
-    @ManyToMany(mappedBy = "roles")
-    @Exclude
-    @JsonIgnore
-    private Set<User> users = new HashSet<>();
+  @ManyToMany(mappedBy = "roles")
+  @Exclude
+  @JsonIgnore
+  private Set<User> users = new HashSet<>();
 }
