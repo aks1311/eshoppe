@@ -23,8 +23,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java.version>21</java.version>
         <lombok.version>1.18.46</lombok.version>
-        <spotless.eclipse_formatter>${maven.multiModuleProjectDirectory}/eclipse-formatter.xml</spotless.eclipse_formatter>
-         <org.mapstruct.version>1.6.3</org.mapstruct.version>
+        <org.mapstruct.version>1.6.3</org.mapstruct.version>
     </properties>
         
     <dependencies>
@@ -88,10 +87,6 @@
                 <version>2.44.3</version>
                 <configuration>
                     <java>
-                        <!-- <eclipse>
-                            <version>4.33</version>
-                            <file>${spotless.eclipse_formatter}</file>
-                        </eclipse> -->
                         <googleJavaFormat>
                             <version>1.21.0</version>
                             <style>GOOGLE</style> <!-- Can be changed to AOSP -->
