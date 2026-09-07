@@ -5,7 +5,6 @@ import com.aks.ecomm.role.RoleRepository;
 import com.aks.ecomm.user.User;
 import com.aks.ecomm.user.UserRepository;
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -16,19 +15,16 @@ public class UserInitializer implements CommandLineRunner {
   private final UserRepository userRepository;
   private final RoleRepository roleRepository;
   private final PasswordEncoder passwordEncoder;
-  private final JdbcTemplate jdbcTemplate;
   private final TransactionTemplate transactionTemplate;
 
   public UserInitializer(
       UserRepository userRepository,
       RoleRepository roleRepository,
       PasswordEncoder passwordEncoder,
-      JdbcTemplate jdbcTemplate,
       TransactionTemplate transactionTemplate) {
     this.userRepository = userRepository;
     this.roleRepository = roleRepository;
     this.passwordEncoder = passwordEncoder;
-    this.jdbcTemplate = jdbcTemplate;
     this.transactionTemplate = transactionTemplate;
   }
 
@@ -55,21 +51,15 @@ public class UserInitializer implements CommandLineRunner {
                   newUser.setUsername(username);
                   newUser.setEmail(email);
                   newUser.setPassword(passwordEncoder.encode(rawPassword));
-                  return userRepository.save(newUser);
+                  return newUser;
                 });
     if (!passwordEncoder.matches(rawPassword, user.getPassword())) {
       user.setPassword(passwordEncoder.encode(rawPassword));
-      userRepository.save(user);
     }
-    Integer count =
-        jdbcTemplate.queryForObject(
-            "SELECT COUNT(*) FROM users_roles WHERE users_id = ? AND roles_id = ?",
-            Integer.class,
-            user.getId(),
-            role.getId());
-    if (count == null || count == 0) {
-      jdbcTemplate.update(
-          "INSERT INTO users_roles (users_id, roles_id) VALUES (?, ?)", user.getId(), role.getId());
+    boolean isUserRolePresent = userRepository.isUserRolePresent(user.getId(), role.getId());
+    if (!isUserRolePresent) {
+      user.getRoles().add(role);
     }
+    userRepository.save(user);
   }
 }

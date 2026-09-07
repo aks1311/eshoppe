@@ -13,4 +13,9 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
   @Query("SELECT r.name FROM User u JOIN u.roles r WHERE u.id = :userid")
   List<String> getUserRoles(@Param("userid") long userId);
+
+  @Query(
+      "SELECT CASE WHEN COUNT(r) > 0 THEN true ELSE false END FROM User u JOIN u.roles r WHERE u.id"
+          + " = :userid AND r.id = :roleid")
+  boolean isUserRolePresent(@Param("userid") long userId, @Param("roleid") long roleId);
 }

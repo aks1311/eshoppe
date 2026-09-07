@@ -14,7 +14,8 @@ import jakarta.validation.constraints.NotBlank;
 import java.util.HashSet;
 import java.util.Set;
 import lombok.Data;
-import lombok.ToString.Exclude;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 @Data
 @Entity
@@ -37,5 +38,6 @@ public class User {
   @Column(nullable = false)
   private String password;
 
-  @ManyToMany @Exclude @JsonIgnore private Set<Role> roles = new HashSet<>();
+  @ManyToMany @ToString.Exclude @EqualsAndHashCode.Exclude @JsonIgnore
+  private Set<Role> roles = new HashSet<>();
 }
